@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureCall - Безопасные видеозвонки</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Экран приветствия -->
+        <div id="welcome-screen" class="screen active">
+            <div class="logo">
+                <i class="fas fa-video"></i>
+                <h1>SecureCall</h1>
+            </div>
+            <p class="subtitle">Безопасные P2P видеозвонки</p>
+            
+            <div class="action-buttons">
+                <button id="create-call-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>Создать звонок
+                </button>
+                <div class="separator">или</div>
+                <div class="join-container">
+                    <input type="text" id="room-id-input" placeholder="Введите ID комнаты">
+                    <button id="join-call-btn" class="btn btn-secondary">
+                        <i class="fas fa-sign-in-alt"></i>Присоединиться
+                    </button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>P2P шифрование</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <span>Высокая скорость</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lock"></i>
+                    <span>Без серверов</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран звонка -->
+        <div id="call-screen" class="screen">
+            <div class="call-header">
+                <div class="room-info">
+                    <span>Комната: </span>
+                    <span id="current-room-id">-</span>
+                </div>
+                <button id="copy-room-id" class="btn btn-small">
+                    <i class="fas fa-copy"></i>Копировать ID
+                </button>
+            </div>
+
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="local-video" muted autoplay playsinline></video>
+                    <div class="video-overlay">Вы</div>
+                </div>
+                <div class="video-wrapper">
+                    <video id="remote-video" autoplay playsinline></video>
+                    <div class="video-overlay">Собеседник</div>
+                    <div id="remote-loading" class="loading">Ожидание подключения...</div>
+                </div>
+            </div>
+
+            <div class="call-controls">
+                <button id="mute-audio" class="control-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="mute-video" class="control-btn">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button id="end-call" class="control-btn end-call">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+                <button id="switch-camera" class="control-btn">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+
+            <div class="connection-status">
+                <i class="fas fa-circle" id="status-indicator"></i>
+                <span id="status-text">Подключение...</span>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="notification" class="notification hidden">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
